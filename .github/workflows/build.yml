@@ -15,9 +15,9 @@ jobs:
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "platforms;android-36"
-      - name: Disable Firebase plugin
+      - name: Fix Firebase package name
         run: |
-          grep -rl "com.google.gms.google-services" --include=build.gradle . | xargs sed -i "/com\.google\.gms\.google-services/ s/^/\/\/ /"
+          find . -name google-services.json -exec sed -i 's/org\.telegram\.messenger/com.madgram.app/g' {} +
       - name: Build
         run: |
           chmod +x gradlew
