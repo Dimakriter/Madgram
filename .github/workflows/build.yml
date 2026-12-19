@@ -17,7 +17,7 @@ jobs:
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "platforms;android-36"
       - name: Fix Firebase package name
         run: |
-          find . -name google-services.json -exec sed -i 's/org\.telegram\.messenger/com.madgram.app/g' {} +
+          find . \( -name google-services.json -o -name agconnect-services.json \) -exec sed -i 's/org\.telegram\.messenger/com.madgram.app/g' {} +
       - name: Build
         run: |
           chmod +x gradlew
